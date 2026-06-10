@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Connexion – Application Sécurisée</title>
+    <style>
+        /* ── Reset & base ─────────────────────── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a2a6c 0%, #2b5797 50%, #1a2a6c 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ── Carte de connexion ───────────────── */
+        .login-card {
+            background: white;
+            padding: 40px 35px;
+            border-radius: 12px;
+            width: 380px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+        }
+
+        .login-card h2 {
+            text-align: center;
+            color: #1a2a6c;
+            font-size: 1.6rem;
+            margin-bottom: 8px;
+        }
+
+        .login-card .subtitle {
+            text-align: center;
+            color: #888;
+            font-size: 0.85rem;
+            margin-bottom: 28px;
+        }
+
+        /* ── Groupes de champs ────────────────── */
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #444;
+            margin-bottom: 6px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1.5px solid #ddd;
+            border-radius: 7px;
+            font-size: 0.95rem;
+            transition: border-color 0.2s;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #2b5797;
+            box-shadow: 0 0 0 3px rgba(43, 87, 151, 0.15);
+        }
+
+        /* ── Bouton ───────────────────────────── */
+        .btn-login {
+            width: 100%;
+            padding: 11px;
+            background: #2b5797;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            margin-top: 6px;
+        }
+
+        .btn-login:hover  { background: #1a3f75; }
+        .btn-login:active { transform: scale(0.98); }
+
+        /* ── Messages d'alerte ────────────────── */
+        .alert {
+            padding: 10px 14px;
+            border-radius: 7px;
+            font-size: 0.88rem;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .alert-error   { background: #fff0f0; color: #c0392b; border: 1px solid #f5c6c6; }
+        .alert-success { background: #f0fff4; color: #27ae60; border: 1px solid #b2dfdb; }
+
+        /* ── Comptes de test ──────────────────── */
+        .hint-box {
+            margin-top: 22px;
+            padding: 12px 14px;
+            background: #f8f9fa;
+            border-radius: 7px;
+            border-left: 3px solid #2b5797;
+            font-size: 0.82rem;
+            color: #555;
+        }
+
+        .hint-box strong { color: #2b5797; }
+        .hint-box table  { width: 100%; margin-top: 6px; border-collapse: collapse; }
+        .hint-box td     { padding: 3px 6px; }
+        .hint-box td:first-child { font-weight: 600; color: #333; }
+    </style>
+</head>
+<body>
+
+<div class="login-card">
+
+    <h2>🔐 Authentification</h2>
+    <p class="subtitle">Entrez vos identifiants pour continuer</p>
+
+    <!-- ── Message d'erreur (param.error = true après échec) ── -->
+    <div th:if="${param.error}" class="alert alert-error">
+        ⚠️ Identifiants incorrects. Veuillez réessayer.
+    </div>
+
+    <!-- ── Message de déconnexion (param.logout = true après logout) ── -->
+    <div th:if="${param.logout}" class="alert alert-success">
+        ✅ Vous avez été déconnecté avec succès.
+    </div>
+
+    <!--
+        th:action="@{/authenticate}" : Thymeleaf génère l'URL avec le
+        contexte de l'application. Spring Security intercepte ce POST
+        et vérifie les identifiants automatiquement.
+    -->
+    <form th:action="@{/authenticate}" method="post">
+
+        <div class="form-group">
+            <label for="username">Nom d'utilisateur</label>
+            <!--
+                name="username" : nom attendu par Spring Security
+                (configurable via .usernameParameter())
+            -->
+            <input type="text"
+                   id="username"
+                   name="username"
+                   placeholder="Saisir votre identifiant"
+                   autocomplete="username"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Mot de passe</label>
+            <!--
+                name="password" : nom attendu par Spring Security
+            -->
+            <input type="password"
+                   id="password"
+                   name="password"
+                   placeholder="••••••••"
+                   autocomplete="current-password"
+                   required>
+        </div>
+
+        <button type="submit" class="btn-login">Se connecter →</button>
+
+    </form>
+
+    <!-- ── Aide : comptes disponibles pour les tests ── -->
+    <div class="hint-box">
+        <strong>Comptes de test disponibles :</strong>
+        <table>
+            <tr><td>user</td>  <td>/ 1111</td> <td>→ rôle USER</td></tr>
+            <tr><td>admin</td> <td>/ 1234</td> <td>→ rôle ADMIN</td></tr>
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

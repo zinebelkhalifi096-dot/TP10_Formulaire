@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Espace Utilisateur</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #eff6ff;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container { max-width: 700px; margin: 0 auto; }
+
+        .header {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            padding: 28px 30px;
+            border-radius: 10px;
+            margin-bottom: 24px;
+        }
+
+        .header h1  { font-size: 1.8rem; margin-bottom: 6px; }
+        .header p   { opacity: 0.9; font-size: 0.95rem; }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.25);
+            border: 1px solid rgba(255,255,255,0.5);
+            border-radius: 20px;
+            padding: 4px 14px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-top: 10px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 24px 28px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+            margin-bottom: 18px;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .card h3    { color: #1e40af; margin-bottom: 10px; font-size: 1rem; }
+        .card p     { color: #666; font-size: 0.9rem; line-height: 1.6; }
+        .card code  {
+            background: #eff6ff;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            color: #1d4ed8;
+        }
+
+        /* ── Grille de fonctionnalités ── */
+        .features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 14px;
+        }
+
+        .feature-item {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 8px;
+            padding: 14px;
+            text-align: center;
+            color: #0369a1;
+            font-size: 0.88rem;
+        }
+
+        .feature-item .icon { font-size: 1.5rem; margin-bottom: 6px; }
+
+        /* ── Navigation ── */
+        .nav-links { margin-top: 24px; display: flex; gap: 12px; }
+
+        .btn {
+            display: inline-block;
+            padding: 9px 18px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .btn-back   { background: #f3f4f6; color: #374151; }
+        .btn-back:hover   { background: #e5e7eb; }
+        .btn-logout { background: #dc3545; color: white; }
+        .btn-logout:hover { background: #b02a37; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ── En-tête ── -->
+    <div class="header">
+        <h1>👤 Espace Utilisateur</h1>
+        <p>Connecté en tant que : <strong th:text="${username}">utilisateur</strong></p>
+        <span class="badge">ROLE_USER / ROLE_ADMIN</span>
+    </div>
+
+    <!-- ── Explication pédagogique ── -->
+    <div class="card">
+        <h3>📌 Pourquoi cette page est-elle accessible ?</h3>
+        <p>
+            Vous voyez cette page car votre compte possède le rôle <strong>USER</strong> ou <strong>ADMIN</strong>.
+            Spring Security a vérifié via la règle :
+            <code>.requestMatchers("/user/**").hasAnyRole("USER", "ADMIN")</code>
+        </p>
+    </div>
+
+    <!-- ── Contenu de l'espace utilisateur ── -->
+    <div class="card">
+        <h3>🛠️ Fonctionnalités disponibles</h3>
+        <p>Voici les actions accessibles à tout utilisateur authentifié :</p>
+        <div class="features">
+            <div class="feature-item">
+                <div class="icon">📄</div>
+                Consulter ses documents
+            </div>
+            <div class="feature-item">
+                <div class="icon">✏️</div>
+                Modifier son profil
+            </div>
+            <div class="feature-item">
+                <div class="icon">📊</div>
+                Voir ses statistiques
+            </div>
+            <div class="feature-item">
+                <div class="icon">💬</div>
+                Messagerie
+            </div>
+        </div>
+    </div>
+
+    <!-- ── Navigation ── -->
+    <div class="nav-links">
+        <a th:href="@{/home}"   class="btn btn-back">← Retour à l'accueil</a>
+        <a th:href="@{/logout}" class="btn btn-logout">🚪 Déconnexion</a>
+    </div>
+
+</div>
+
+</body>
+</html>
